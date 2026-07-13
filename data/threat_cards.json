@@ -1,0 +1,52 @@
+{
+  "cards": [
+    {
+      "id": "S-01",
+      "category": "Spoofing",
+      "question": "Can an attacker sign in as another user using stolen or guessed credentials?",
+      "example": "An attacker uses a password obtained from a previous data breach to access another user's account.",
+      "mitigation": "Use multi-factor authentication, strong password rules, secure password hashing, and login alerts.",
+      "security_requirement": "The system must require multi-factor authentication for administrator accounts and securely hash all user passwords."
+    },
+    {
+      "id": "T-01",
+      "category": "Tampering",
+      "question": "Can a user change account information belonging to another user?",
+      "example": "A user changes an account ID inside a request and edits another user's profile.",
+      "mitigation": "Perform server-side authorization checks before reading or changing protected records.",
+      "security_requirement": "The system must verify that the authenticated user is authorized to access or modify the requested record."
+    },
+    {
+      "id": "R-01",
+      "category": "Repudiation",
+      "question": "Could a user deny performing a sensitive action because no reliable record exists?",
+      "example": "An administrator deletes a user account, but the system does not record the action.",
+      "mitigation": "Create protected audit logs for login attempts and administrative actions.",
+      "security_requirement": "The system must log authentication attempts and administrative actions with a timestamp, actor, action, and result."
+    },
+    {
+      "id": "I-01",
+      "category": "Information Disclosure",
+      "question": "Can passwords, session tokens, or personal information be exposed?",
+      "example": "Login credentials are transmitted over an unencrypted connection or accidentally written to a log file.",
+      "mitigation": "Require HTTPS and prevent passwords or session tokens from appearing in URLs and logs.",
+      "security_requirement": "The system must use HTTPS for authentication traffic and must not store passwords or session tokens in application logs."
+    },
+    {
+      "id": "D-01",
+      "category": "Denial of Service",
+      "question": "Can repeated login attempts consume excessive system resources?",
+      "example": "An automated program sends thousands of login requests every minute.",
+      "mitigation": "Use rate limiting, progressive delays, monitoring, and temporary account lockouts.",
+      "security_requirement": "The system must rate-limit repeated authentication attempts and record suspicious login activity."
+    },
+    {
+      "id": "E-01",
+      "category": "Elevation of Privilege",
+      "question": "Can a normal user access administrator functions by changing a role value, cookie, or URL?",
+      "example": "A user changes a browser cookie from role=user to role=admin.",
+      "mitigation": "Store trusted authorization information on the server and enforce role-based access control.",
+      "security_requirement": "The system must determine permissions from server-side authorization data and verify the user's role before every administrator action."
+    }
+  ]
+}

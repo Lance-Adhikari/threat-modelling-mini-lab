@@ -1,0 +1,117 @@
+{
+  "systems": [
+    {
+      "id": "login-system",
+      "name": "Login System",
+      "description": "A basic web application that allows registered users to sign in and access their account.",
+      "actors": [
+        "Anonymous user",
+        "Registered user",
+        "Administrator"
+      ],
+      "components": [
+        {
+          "id": "browser",
+          "name": "User Browser",
+          "description": "Displays the login form and stores the user's session cookie."
+        },
+        {
+          "id": "login-page",
+          "name": "Login Page",
+          "description": "Collects the username and password from the user."
+        },
+        {
+          "id": "web-application",
+          "name": "Web Application",
+          "description": "Processes login requests, verifies credentials, and controls access."
+        },
+        {
+          "id": "database",
+          "name": "User Database",
+          "description": "Stores user account information, password hashes, and roles."
+        },
+        {
+          "id": "session-manager",
+          "name": "Session Manager",
+          "description": "Creates and validates session tokens after successful login."
+        }
+      ],
+      "data_flows": [
+        {
+          "from": "User Browser",
+          "to": "Login Page",
+          "data": "Username and password"
+        },
+        {
+          "from": "Login Page",
+          "to": "Web Application",
+          "data": "Login request"
+        },
+        {
+          "from": "Web Application",
+          "to": "User Database",
+          "data": "Credential lookup"
+        },
+        {
+          "from": "User Database",
+          "to": "Web Application",
+          "data": "User account and role information"
+        },
+        {
+          "from": "Web Application",
+          "to": "Session Manager",
+          "data": "Authenticated user information"
+        },
+        {
+          "from": "Session Manager",
+          "to": "User Browser",
+          "data": "Session cookie"
+        }
+      ],
+      "assets": [
+        {
+          "name": "User passwords",
+          "importance": "High"
+        },
+        {
+          "name": "Session cookies",
+          "importance": "High"
+        },
+        {
+          "name": "Personal user information",
+          "importance": "High"
+        },
+        {
+          "name": "User database records",
+          "importance": "High"
+        },
+        {
+          "name": "Administrator privileges",
+          "importance": "Critical"
+        },
+        {
+          "name": "Authentication logs",
+          "importance": "Medium"
+        }
+      ],
+      "trust_boundaries": [
+        {
+          "name": "Browser-to-server boundary",
+          "description": "User-controlled information crosses from the browser into the web application."
+        },
+        {
+          "name": "Application-to-database boundary",
+          "description": "The web application sends queries to and receives records from the database."
+        },
+        {
+          "name": "Anonymous-to-authenticated boundary",
+          "description": "A user moves from having no account access to having authenticated access."
+        },
+        {
+          "name": "User-to-administrator boundary",
+          "description": "Administrative features require higher privileges than normal user features."
+        }
+      ]
+    }
+  ]
+}
